@@ -16,8 +16,10 @@ export const Route = createFileRoute("/sitemap.xml")({
         const entries: SitemapEntry[] = [
           { path: "/", changefreq: "weekly", priority: "1.0" },
           { path: "/unternehmen", changefreq: "monthly", priority: "0.8" },
-          { path: "/leistungen", changefreq: "monthly", priority: "0.9" },
-          { path: "/karriere", changefreq: "weekly", priority: "0.8" },
+          { path: "/leistungen/mecanum-radsysteme", changefreq: "monthly", priority: "0.9" },
+          { path: "/leistungen/gehaeusetechnik", changefreq: "monthly", priority: "0.9" },
+          { path: "/leistungen/fertigungsteile", changefreq: "monthly", priority: "0.9" },
+          { path: "/leistungen/consulting", changefreq: "monthly", priority: "0.9" },
           { path: "/kontakt", changefreq: "yearly", priority: "0.7" },
         ];
 

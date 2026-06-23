@@ -13,12 +13,15 @@ import { Route as UnternehmenRouteImport } from './routes/unternehmen'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as LeistungenRouteImport } from './routes/leistungen'
 import { Route as KontaktRouteImport } from './routes/kontakt'
-import { Route as KarriereRouteImport } from './routes/karriere'
 import { Route as ImpressumRouteImport } from './routes/impressum'
 import { Route as DatenschutzRouteImport } from './routes/datenschutz'
+import { Route as AgbRouteImport } from './routes/agb'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as LeistungenIndexRouteImport } from './routes/leistungen.index'
-import { Route as LeistungenIndividuellePlanungRouteImport } from './routes/leistungen.individuelle-planung'
+import { Route as LeistungenMecanumRadsystemeRouteImport } from './routes/leistungen.mecanum-radsysteme'
+import { Route as LeistungenGehaeusetechnikRouteImport } from './routes/leistungen.gehaeusetechnik'
+import { Route as LeistungenFertigungsteileRouteImport } from './routes/leistungen.fertigungsteile'
+import { Route as LeistungenConsultingRouteImport } from './routes/leistungen.consulting'
 
 const UnternehmenRoute = UnternehmenRouteImport.update({
   id: '/unternehmen',
@@ -40,11 +43,6 @@ const KontaktRoute = KontaktRouteImport.update({
   path: '/kontakt',
   getParentRoute: () => rootRouteImport,
 } as any)
-const KarriereRoute = KarriereRouteImport.update({
-  id: '/karriere',
-  path: '/karriere',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const ImpressumRoute = ImpressumRouteImport.update({
   id: '/impressum',
   path: '/impressum',
@@ -53,6 +51,11 @@ const ImpressumRoute = ImpressumRouteImport.update({
 const DatenschutzRoute = DatenschutzRouteImport.update({
   id: '/datenschutz',
   path: '/datenschutz',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AgbRoute = AgbRouteImport.update({
+  id: '/agb',
+  path: '/agb',
   getParentRoute: () => rootRouteImport,
 } as any)
 const IndexRoute = IndexRouteImport.update({
@@ -65,92 +68,127 @@ const LeistungenIndexRoute = LeistungenIndexRouteImport.update({
   path: '/',
   getParentRoute: () => LeistungenRoute,
 } as any)
-const LeistungenIndividuellePlanungRoute =
-  LeistungenIndividuellePlanungRouteImport.update({
-    id: '/individuelle-planung',
-    path: '/individuelle-planung',
+const LeistungenMecanumRadsystemeRoute =
+  LeistungenMecanumRadsystemeRouteImport.update({
+    id: '/mecanum-radsysteme',
+    path: '/mecanum-radsysteme',
     getParentRoute: () => LeistungenRoute,
   } as any)
+const LeistungenGehaeusetechnikRoute =
+  LeistungenGehaeusetechnikRouteImport.update({
+    id: '/gehaeusetechnik',
+    path: '/gehaeusetechnik',
+    getParentRoute: () => LeistungenRoute,
+  } as any)
+const LeistungenFertigungsteileRoute =
+  LeistungenFertigungsteileRouteImport.update({
+    id: '/fertigungsteile',
+    path: '/fertigungsteile',
+    getParentRoute: () => LeistungenRoute,
+  } as any)
+const LeistungenConsultingRoute = LeistungenConsultingRouteImport.update({
+  id: '/consulting',
+  path: '/consulting',
+  getParentRoute: () => LeistungenRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/agb': typeof AgbRoute
   '/datenschutz': typeof DatenschutzRoute
   '/impressum': typeof ImpressumRoute
-  '/karriere': typeof KarriereRoute
   '/kontakt': typeof KontaktRoute
   '/leistungen': typeof LeistungenRouteWithChildren
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/unternehmen': typeof UnternehmenRoute
-  '/leistungen/individuelle-planung': typeof LeistungenIndividuellePlanungRoute
+  '/leistungen/consulting': typeof LeistungenConsultingRoute
+  '/leistungen/fertigungsteile': typeof LeistungenFertigungsteileRoute
+  '/leistungen/gehaeusetechnik': typeof LeistungenGehaeusetechnikRoute
+  '/leistungen/mecanum-radsysteme': typeof LeistungenMecanumRadsystemeRoute
   '/leistungen/': typeof LeistungenIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/agb': typeof AgbRoute
   '/datenschutz': typeof DatenschutzRoute
   '/impressum': typeof ImpressumRoute
-  '/karriere': typeof KarriereRoute
   '/kontakt': typeof KontaktRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/unternehmen': typeof UnternehmenRoute
-  '/leistungen/individuelle-planung': typeof LeistungenIndividuellePlanungRoute
+  '/leistungen/consulting': typeof LeistungenConsultingRoute
+  '/leistungen/fertigungsteile': typeof LeistungenFertigungsteileRoute
+  '/leistungen/gehaeusetechnik': typeof LeistungenGehaeusetechnikRoute
+  '/leistungen/mecanum-radsysteme': typeof LeistungenMecanumRadsystemeRoute
   '/leistungen': typeof LeistungenIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/agb': typeof AgbRoute
   '/datenschutz': typeof DatenschutzRoute
   '/impressum': typeof ImpressumRoute
-  '/karriere': typeof KarriereRoute
   '/kontakt': typeof KontaktRoute
   '/leistungen': typeof LeistungenRouteWithChildren
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/unternehmen': typeof UnternehmenRoute
-  '/leistungen/individuelle-planung': typeof LeistungenIndividuellePlanungRoute
+  '/leistungen/consulting': typeof LeistungenConsultingRoute
+  '/leistungen/fertigungsteile': typeof LeistungenFertigungsteileRoute
+  '/leistungen/gehaeusetechnik': typeof LeistungenGehaeusetechnikRoute
+  '/leistungen/mecanum-radsysteme': typeof LeistungenMecanumRadsystemeRoute
   '/leistungen/': typeof LeistungenIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/agb'
     | '/datenschutz'
     | '/impressum'
-    | '/karriere'
     | '/kontakt'
     | '/leistungen'
     | '/sitemap.xml'
     | '/unternehmen'
-    | '/leistungen/individuelle-planung'
+    | '/leistungen/consulting'
+    | '/leistungen/fertigungsteile'
+    | '/leistungen/gehaeusetechnik'
+    | '/leistungen/mecanum-radsysteme'
     | '/leistungen/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/agb'
     | '/datenschutz'
     | '/impressum'
-    | '/karriere'
     | '/kontakt'
     | '/sitemap.xml'
     | '/unternehmen'
-    | '/leistungen/individuelle-planung'
+    | '/leistungen/consulting'
+    | '/leistungen/fertigungsteile'
+    | '/leistungen/gehaeusetechnik'
+    | '/leistungen/mecanum-radsysteme'
     | '/leistungen'
   id:
     | '__root__'
     | '/'
+    | '/agb'
     | '/datenschutz'
     | '/impressum'
-    | '/karriere'
     | '/kontakt'
     | '/leistungen'
     | '/sitemap.xml'
     | '/unternehmen'
-    | '/leistungen/individuelle-planung'
+    | '/leistungen/consulting'
+    | '/leistungen/fertigungsteile'
+    | '/leistungen/gehaeusetechnik'
+    | '/leistungen/mecanum-radsysteme'
     | '/leistungen/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AgbRoute: typeof AgbRoute
   DatenschutzRoute: typeof DatenschutzRoute
   ImpressumRoute: typeof ImpressumRoute
-  KarriereRoute: typeof KarriereRoute
   KontaktRoute: typeof KontaktRoute
   LeistungenRoute: typeof LeistungenRouteWithChildren
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
@@ -187,13 +225,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof KontaktRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/karriere': {
-      id: '/karriere'
-      path: '/karriere'
-      fullPath: '/karriere'
-      preLoaderRoute: typeof KarriereRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/impressum': {
       id: '/impressum'
       path: '/impressum'
@@ -206,6 +237,13 @@ declare module '@tanstack/react-router' {
       path: '/datenschutz'
       fullPath: '/datenschutz'
       preLoaderRoute: typeof DatenschutzRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/agb': {
+      id: '/agb'
+      path: '/agb'
+      fullPath: '/agb'
+      preLoaderRoute: typeof AgbRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/': {
@@ -222,23 +260,50 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LeistungenIndexRouteImport
       parentRoute: typeof LeistungenRoute
     }
-    '/leistungen/individuelle-planung': {
-      id: '/leistungen/individuelle-planung'
-      path: '/individuelle-planung'
-      fullPath: '/leistungen/individuelle-planung'
-      preLoaderRoute: typeof LeistungenIndividuellePlanungRouteImport
+    '/leistungen/mecanum-radsysteme': {
+      id: '/leistungen/mecanum-radsysteme'
+      path: '/mecanum-radsysteme'
+      fullPath: '/leistungen/mecanum-radsysteme'
+      preLoaderRoute: typeof LeistungenMecanumRadsystemeRouteImport
+      parentRoute: typeof LeistungenRoute
+    }
+    '/leistungen/gehaeusetechnik': {
+      id: '/leistungen/gehaeusetechnik'
+      path: '/gehaeusetechnik'
+      fullPath: '/leistungen/gehaeusetechnik'
+      preLoaderRoute: typeof LeistungenGehaeusetechnikRouteImport
+      parentRoute: typeof LeistungenRoute
+    }
+    '/leistungen/fertigungsteile': {
+      id: '/leistungen/fertigungsteile'
+      path: '/fertigungsteile'
+      fullPath: '/leistungen/fertigungsteile'
+      preLoaderRoute: typeof LeistungenFertigungsteileRouteImport
+      parentRoute: typeof LeistungenRoute
+    }
+    '/leistungen/consulting': {
+      id: '/leistungen/consulting'
+      path: '/consulting'
+      fullPath: '/leistungen/consulting'
+      preLoaderRoute: typeof LeistungenConsultingRouteImport
       parentRoute: typeof LeistungenRoute
     }
   }
 }
 
 interface LeistungenRouteChildren {
-  LeistungenIndividuellePlanungRoute: typeof LeistungenIndividuellePlanungRoute
+  LeistungenConsultingRoute: typeof LeistungenConsultingRoute
+  LeistungenFertigungsteileRoute: typeof LeistungenFertigungsteileRoute
+  LeistungenGehaeusetechnikRoute: typeof LeistungenGehaeusetechnikRoute
+  LeistungenMecanumRadsystemeRoute: typeof LeistungenMecanumRadsystemeRoute
   LeistungenIndexRoute: typeof LeistungenIndexRoute
 }
 
 const LeistungenRouteChildren: LeistungenRouteChildren = {
-  LeistungenIndividuellePlanungRoute: LeistungenIndividuellePlanungRoute,
+  LeistungenConsultingRoute: LeistungenConsultingRoute,
+  LeistungenFertigungsteileRoute: LeistungenFertigungsteileRoute,
+  LeistungenGehaeusetechnikRoute: LeistungenGehaeusetechnikRoute,
+  LeistungenMecanumRadsystemeRoute: LeistungenMecanumRadsystemeRoute,
   LeistungenIndexRoute: LeistungenIndexRoute,
 }
 
@@ -248,9 +313,9 @@ const LeistungenRouteWithChildren = LeistungenRoute._addFileChildren(
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AgbRoute: AgbRoute,
   DatenschutzRoute: DatenschutzRoute,
   ImpressumRoute: ImpressumRoute,
-  KarriereRoute: KarriereRoute,
   KontaktRoute: KontaktRoute,
   LeistungenRoute: LeistungenRouteWithChildren,
   SitemapDotxmlRoute: SitemapDotxmlRoute,

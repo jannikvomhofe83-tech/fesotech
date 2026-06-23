@@ -36,7 +36,7 @@
   --color-ink: var(--ink);
   --color-stone: var(--stone);
 
-  --font-serif: "Fraunces", "Libre Caslon Text", Georgia, serif;
+  --font-serif: "Space Grotesk", "Inter", system-ui, sans-serif;
   --font-sans: "Inter", system-ui, -apple-system, sans-serif;
 
   --shadow-editorial: 0 30px 80px -40px color-mix(in oklab, var(--ink) 35%, transparent);
@@ -45,26 +45,26 @@
 :root {
   --radius: 0.5rem;
 
-  /* Brand */
-  --primary: oklch(0.42 0.16 27);          /* #980000 bordeaux */
-  --primary-dark: oklch(0.32 0.15 27);     /* #6B0000 */
-  --primary-tint: oklch(0.94 0.02 20);     /* #F5EBEB */
-  --primary-foreground: oklch(0.98 0.005 80);
+  /* Brand — fesotech red & steel */
+  --primary: oklch(0.52 0.205 27);         /* #C5282D fesotech red */
+  --primary-dark: oklch(0.43 0.175 27);    /* #9E1F23 */
+  --primary-tint: oklch(0.95 0.018 24);    /* #F8EAEA */
+  --primary-foreground: oklch(0.99 0.002 250);
 
-  /* Neutrals */
-  --background: oklch(0.975 0.007 85);     /* #FAF8F5 warm off-white */
-  --foreground: oklch(0.18 0 0);           /* #1A1A1A ink */
-  --ink: oklch(0.18 0 0);
-  --stone: oklch(0.5 0 0);                 /* #6E6E6E concrete grey */
+  /* Neutrals — cool industrial steel */
+  --background: oklch(0.976 0.002 250);    /* #F6F7F8 cool off-white */
+  --foreground: oklch(0.2 0.006 250);      /* #1A1C1E ink */
+  --ink: oklch(0.2 0.006 250);
+  --stone: oklch(0.5 0.006 250);           /* #5C6063 steel grey */
 
   --card: oklch(1 0 0);
   --card-foreground: var(--foreground);
   --popover: oklch(1 0 0);
   --popover-foreground: var(--foreground);
 
-  --secondary: oklch(0.94 0.005 85);
+  --secondary: oklch(0.945 0.003 250);
   --secondary-foreground: var(--foreground);
-  --muted: oklch(0.94 0.005 85);
+  --muted: oklch(0.945 0.003 250);
   --muted-foreground: var(--stone);
   --accent: var(--primary-tint);
   --accent-foreground: var(--primary-dark);
@@ -72,8 +72,8 @@
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.98 0.003 247);
 
-  --border: oklch(0.88 0.008 70);
-  --input: oklch(0.88 0.008 70);
+  --border: oklch(0.885 0.004 250);
+  --input: oklch(0.885 0.004 250);
   --ring: var(--primary);
 }
 

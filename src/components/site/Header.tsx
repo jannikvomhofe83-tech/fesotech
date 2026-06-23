@@ -1,25 +1,18 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Menu, X, ChevronDown } from "lucide-react";
-import logo from "@/assets/logo-anderka.png";
+import logo from "@/assets/fs/logo-fesotech.png";
 
 const nav = [
   { to: "/", label: "Startseite" },
-  { to: "/unternehmen", label: "Unternehmen" },
-  { to: "/karriere", label: "Karriere" },
+  { to: "/unternehmen", label: "Über uns" },
 ];
 
 export const leistungenNav = [
-  { to: "/leistungen/individuelle-planung", label: "Individuelle Planung" },
-  { to: "/leistungen/wohnbau", label: "Ein- und Mehrfamilienhäuser" },
-  { to: "/leistungen/rohbau-schluesselfertig", label: "Rohbau bis Schlüsselfertigbau" },
-  { to: "/leistungen/gewerbebau", label: "Gewerbebau" },
-  { to: "/leistungen/landwirtschaftsbau", label: "Landwirtschaftliche Bauten" },
-  { to: "/leistungen/oeffentliche-bauten", label: "Öffentliche Bauten" },
-  { to: "/leistungen/sichtbeton", label: "Sichtbeton & Sichtmauerwerk" },
-  { to: "/leistungen/umbau-renovierung", label: "Umbau & Renovierung" },
-  { to: "/leistungen/tiefbau", label: "Tiefbau" },
-  { to: "/leistungen/kiesgrube", label: "Kiesgrube — regional" },
+  { to: "/leistungen/mecanum-radsysteme", label: "Mecanum Radsysteme" },
+  { to: "/leistungen/gehaeusetechnik", label: "Gehäusetechnik" },
+  { to: "/leistungen/fertigungsteile", label: "Fertigungsteile" },
+  { to: "/leistungen/consulting", label: "Consulting" },
 ];
 
 const textShadow = { textShadow: "0 1px 10px rgba(0,0,0,0.45)" };
@@ -31,7 +24,7 @@ export function Header() {
 
   // Seiten mit dunklem, formatfüllendem Bild-Hero — hier braucht die Navbar helle Schrift
   const darkHero =
-    pathname === "/" || pathname === "/karriere" || pathname.startsWith("/leistungen");
+    pathname === "/" || pathname === "/unternehmen" || pathname.startsWith("/leistungen");
   const onDark = !scrolled && darkHero;
 
   useEffect(() => {
@@ -56,12 +49,13 @@ export function Header() {
     <header className={`fixed top-0 inset-x-0 z-50 transition-all duration-500 ${headerBg}`}>
       <div className="container-x flex items-center justify-between gap-6" style={onDark ? textShadow : undefined}>
         <Link to="/" className="flex items-center gap-3 group shrink-0">
-          <img src={logo} alt="Anderka GmbH Logo" className="h-9 md:h-10 w-auto" />
-          <span className={`font-serif text-2xl tracking-tight leading-none ${onDark ? "text-white" : "text-foreground"}`}>
-            Anderka
-          </span>
-          <span className={`hidden sm:inline text-[10px] uppercase tracking-[0.22em] ${onDark ? "text-white/80" : "text-primary"}`}>
-            seit 1962
+          <img
+            src={logo}
+            alt="fesotech GmbH Logo"
+            className={`h-7 md:h-8 w-auto ${onDark ? "brightness-0 invert" : ""}`}
+          />
+          <span className={`hidden sm:inline text-[10px] uppercase tracking-[0.22em] ${onDark ? "text-white/80" : "text-stone"}`}>
+            seit 2007
           </span>
         </Link>
 
@@ -79,13 +73,13 @@ export function Header() {
             className={`link-underline text-sm font-medium ${linkBase}`}
             activeProps={{ className: `link-underline text-sm font-medium ${linkActive}` }}
           >
-            Unternehmen
+            Über uns
           </Link>
 
           {/* Leistungen Dropdown */}
           <div className="relative group">
             <Link
-              to="/leistungen/individuelle-planung"
+              to="/leistungen/mecanum-radsysteme"
               className={`link-underline text-sm font-medium inline-flex items-center gap-1 ${linkBase}`}
               activeProps={{ className: `link-underline text-sm font-medium inline-flex items-center gap-1 ${linkActive}` }}
             >
@@ -93,7 +87,7 @@ export function Header() {
               <ChevronDown size={14} className="transition-transform duration-300 group-hover:rotate-180" />
             </Link>
             <div className="invisible opacity-0 translate-y-1 group-hover:visible group-hover:opacity-100 group-hover:translate-y-0 focus-within:visible focus-within:opacity-100 focus-within:translate-y-0 transition-all duration-200 absolute left-1/2 -translate-x-1/2 top-full pt-5">
-              <div className="w-80 bg-background border border-border shadow-editorial py-2" style={{ textShadow: "none" }}>
+              <div className="w-72 bg-background border border-border shadow-editorial py-2" style={{ textShadow: "none" }}>
                 {leistungenNav.map((l) => (
                   <Link
                     key={l.to}
@@ -107,14 +101,6 @@ export function Header() {
               </div>
             </div>
           </div>
-
-          <Link
-            to="/karriere"
-            className={`link-underline text-sm font-medium ${linkBase}`}
-            activeProps={{ className: `link-underline text-sm font-medium ${linkActive}` }}
-          >
-            Karriere
-          </Link>
         </nav>
 
         <div className="flex items-center gap-3">
